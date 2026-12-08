@@ -166,7 +166,14 @@ const LV=[
   pins:[{id:'A',a:[30,277],b:[184,277],dir:-1},{id:'C',a:[176,277],b:[330,277],dir:1},{id:'B',a:[30,451],b:[256,451],dir:-1}],
   fill:[['water',48,160,174,270,96],['gold',186,175,314,270,64],['lava',116,360,244,444,56]],hero:150,chest:262,right:'A',title:'Уровень 2',sub:'Подумай, какую тянуть!'}];
 let st,L={},grid=new Map();
-function layout(){L.ox=W/2-180;L.oy=clamp((H-640)/2,0,90)+18+TOPPAD*.6;L.logoY=Math.max(56,H*.07)+TOPPAD;L.logoW=200;}
+function layout(){L.logoY=Math.max(56,H*.07)+TOPPAD;L.logoW=200;L.side=false;L.sc=1;
+ if(W>H*1.05){ // landscape: logo, level and coins go to a side column, tower is zoomed to fill the height
+  L.side=true;L.sc=Math.max(1,Math.min((H-14)/452,(W-420)/392));
+  const total=280+24+392*L.sc,gx=W/2-total/2;L.sx=gx+140;
+  L.ox=gx+304-(-16)*L.sc;L.oy=6-142*L.sc;}
+ else{L.oy=clamp((H-640)/2,0,90)+18+TOPPAD*.6;L.ox=W/2-180;}}
+// design point -> screen (logical) point
+const PX=(x,y)=>({x:L.ox+x*(L.sc||1),y:L.oy+y*(L.sc||1)});
 function load(li,retry){const lv=LV[li];const segs=OUT.concat(lv.walls).map(s=>({x1:s[0],y1:s[1],x2:s[2],y2:s[3],r:6}));
  const pins=lv.pins.map(p=>({...p,off:0,pulled:false,len:Math.abs(p.b[0]-p.a[0])}));const ps=[];
  for(const f of lv.fill){const[t,x1,y1,x2,y2,n]=f;let k=0;for(let y=y2-R;y>y1&&k<n;y-=R*2.05)for(let x=x1+R+(Math.round(y)%2?R:0);x<x2-R&&k<n;x+=R*2.05){ps.push({t,x,y,vx:0,vy:0,cool:0});k++}}
@@ -174,10 +181,11 @@ function load(li,retry){const lv=LV[li];const segs=OUT.concat(lv.walls).map(s=>(
  st={li,lv,segs,pins,ps,gold,got:0,melted:0,shown:st?st.shown:0,coins:st?st.coins:0,state:'play',t:0,idle:0,hero:'calm',heroT:0,retry:!!retry,hint:li===0||retry,fade:1,doneT:0,allT:0,sizzleT:0,fly:[],steam:0};}
 function init(){layout();st=null;load(0,false);st.shown=0;st.coins=0;}
 function pinSeg(p){const dx=p.dir*p.off;return{x1:p.a[0]+dx,y1:p.a[1],x2:p.b[0]+dx,y2:p.b[1],r:5}}
-function ringPos(p){const dx=p.dir*p.off;return p.dir<0?{x:p.a[0]+dx-10,y:p.a[1]}:{x:p.b[0]+dx+10,y:p.b[1]}}
+const RING_IN=22; // left pin handles sit inward so they stay on screen on narrow phones
+function ringPos(p){const dx=p.dir*p.off;return p.dir<0?{x:p.a[0]+dx-10+RING_IN,y:p.a[1]}:{x:p.b[0]+dx+10,y:p.b[1]}}
 function pull(p){if(p.pulled)return;p.pulled=true;p.pullT=0;play('pull',1);play('swish',.6,1.2);st.idle=0;st.hint=false;
  if(st.lv.pins.every(q=>st.pins.find(z=>z.id===q.id).pulled))st.allT=.001;}
-function down(x,y){if(st.state!=='play')return;const lx=x-L.ox,ly=y-L.oy;let best=null,bd=30;
+function down(x,y){if(st.state!=='play')return;const lx=(x-L.ox)/L.sc,ly=(y-L.oy)/L.sc;let best=null,bd=30;
  for(const p of st.pins){if(p.pulled)continue;const r=ringPos(p);let d=dist(lx,ly,r.x,r.y);const s=pinSeg(p);if(ly>s.y1-14&&ly<s.y1+14&&lx>Math.min(s.x1,s.x2)&&lx<Math.max(s.x1,s.x2))d=Math.min(d,Math.abs(ly-s.y1));if(d<bd){bd=d;best=p}}
  if(best)pull(best);}
 function collideSeg(p,s){const dx=s.x2-s.x1,dy=s.y2-s.y1,l2=dx*dx+dy*dy;let t=((p.x-s.x1)*dx+(p.y-s.y1)*dy)/l2;t=clamp(t,0,1);const cx=s.x1+dx*t,cy=s.y1+dy*t;let nx=p.x-cx,ny=p.y-cy;const d=Math.hypot(nx,ny),m=R+s.r;
@@ -191,15 +199,15 @@ function step(dt){const ps=st.ps;grid.clear();const CS=R*2.2;
  const segs=st.segs.concat(st.pins.filter(p=>p.off<p.len+30).map(pinSeg));
  for(const p of ps){for(const s of segs)collideSeg(p,s);if(p.t==='stone'){p.vx*=.9}else if(p.t==='gold'){p.vx*=.985}}}
 function react(p,q){const a=p.t,b=q.t;if(a===b)return;
- if((a==='lava'&&b==='water')||(a==='water'&&b==='lava')){p.t='stone';q.t='stone';st.steam++;st.cooling=true;if(st.sizzleT<=0){play('lava',.7,rnd(.9,1.2));st.sizzleT=.12}if(Math.random()<.5)burst((p.x+q.x)/2+L.ox,(p.y+q.y)/2+L.oy,2,{type:'dot',cols:['#ffffff','#dfe8f0'],a:-Math.PI/2,spread:1,min:20,max:70,g:-60,lmin:.5,lmax:1,smin:3,smax:6,add:false});return}
+ if((a==='lava'&&b==='water')||(a==='water'&&b==='lava')){p.t='stone';q.t='stone';st.steam++;st.cooling=true;if(st.sizzleT<=0){play('lava',.7,rnd(.9,1.2));st.sizzleT=.12}if(Math.random()<.5)burst(PX((p.x+q.x)/2,(p.y+q.y)/2).x,PX((p.x+q.x)/2,(p.y+q.y)/2).y,2,{type:'dot',cols:['#ffffff','#dfe8f0'],a:-Math.PI/2,spread:1,min:20,max:70,g:-60,lmin:.5,lmax:1,smin:3,smax:6,add:false});return}
  if((a==='lava'&&b==='stone')||(a==='stone'&&b==='lava')){const l=a==='lava'?p:q;l.cool+=.12;if(l.cool>1&&Math.random()<.3){l.t='stone'}return}
- if((a==='lava'&&b==='gold')||(a==='gold'&&b==='lava')){const g=a==='gold'?p:q;g.t='dead';st.melted++;burst(g.x+L.ox,g.y+L.oy,4,{type:'dot',cols:['#555','#888'],a:-Math.PI/2,spread:1,min:20,max:60,g:-40,add:false});if(st.sizzleT<=0){play('lava',.5,.7);st.sizzleT=.15}}}
+ if((a==='lava'&&b==='gold')||(a==='gold'&&b==='lava')){const g=a==='gold'?p:q;g.t='dead';st.melted++;burst(PX(g.x,g.y).x,PX(g.x,g.y).y,4,{type:'dot',cols:['#555','#888'],a:-Math.PI/2,spread:1,min:20,max:60,g:-40,add:false});if(st.sizzleT<=0){play('lava',.5,.7);st.sizzleT=.15}}}
 function heroBox(){return{x1:st.lv.hero-30,x2:st.lv.hero+30,y1:585-92,y2:585}}
 function update(dt){st.t+=dt;st.idle+=dt;st.sizzleT-=dt;st.heroT-=dt;st.fade=Math.max(0,st.fade-dt*2.5);st.shown=lerp(st.shown,st.coins,.2);
  for(const p of st.pins){if(p.pulled){p.pullT+=dt;if(p.off<p.len+60)p.off+=dt*(600+p.off*6)}}
  const n=3;for(let i=0;i<n;i++)step(Math.min(dt,1/30)/n);
  st.ps=st.ps.filter(p=>p.t!=='dead');
- if(st.cooling){for(const p of st.ps){if(p.t==='lava'&&Math.random()<dt*3){p.t='stone';if(Math.random()<.3)burst(p.x+L.ox,p.y+L.oy,2,{type:'dot',cols:['#ffffff','#dfe8f0'],a:-Math.PI/2,spread:1,min:20,max:70,g:-60,lmin:.5,lmax:1,smin:3,smax:6,add:false})}}}
+ if(st.cooling){for(const p of st.ps){if(p.t==='lava'&&Math.random()<dt*3){p.t='stone';if(Math.random()<.3)burst(PX(p.x,p.y).x,PX(p.x,p.y).y,2,{type:'dot',cols:['#ffffff','#dfe8f0'],a:-Math.PI/2,spread:1,min:20,max:70,g:-60,lmin:.5,lmax:1,smin:3,smax:6,add:false})}}}
  const hb=heroBox();let lavaNear=false;
  for(const p of st.ps){
   if(p.t==='gold'&&p.y>(st.li===0?352:466)&&st.state!=='fail'){p.t='got';st.got++;st.fly.push({x:p.x,y:p.y,t:0});}
@@ -215,13 +223,12 @@ function update(dt){st.t+=dt;st.idle+=dt;st.sizzleT-=dt;st.heroT-=dt;st.fade=Mat
  if(st.state==='win'){st.doneT+=dt}}
 function fail(why){if(st.state!=='play')return;st.state='fail';st.hero='scared';shake=10;flash=.5;flashCol='#ff3a1a';play('stone',.6);
  setTimeout(()=>showFail('ПРОВАЛ',why+'. Попробуй другой порядок!',()=>{load(st.li,true)}),900);}
-function win(){if(st.state!=='play')return;st.state='win';st.hero='joy';play('win',1);play('chips',.8);const hx=st.lv.hero+L.ox;
- burst(hx,585+L.oy-60,40,{cols:['#ffd84a','#ffffff','#45e0d0'],type:'star',max:300,g:200,smin:3,smax:7});
+function win(){if(st.state!=='play')return;st.state='win';st.hero='joy';play('win',1);play('chips',.8); burst(PX(st.lv.hero,525).x,PX(st.lv.hero,525).y,40,{cols:['#ffd84a','#ffffff','#45e0d0'],type:'star',max:300,g:200,smin:3,smax:7});
  if(st.li===0)setTimeout(()=>{load(1,false)},1600);else setTimeout(()=>endCard('Сокровище твоё!'),1900);}
 function nextPin(){if(st.li===1&&st.pins[0].pulled&&st.ps.some(p=>p.t==='lava'))return null;const order=st.li===0?['G']:['A','B','C'];for(const id of order){const p=st.pins.find(q=>q.id===id);if(!p.pulled)return p}return null}
 /* drawing */
 function wallPath(s){X.beginPath();X.moveTo(s.x1,s.y1);X.lineTo(s.x2,s.y2);}
-function draw(){cover('bg',1);X.save();X.translate(L.ox,L.oy);
+function draw(){cover('bg',1);X.save();X.translate(L.ox,L.oy);X.scale(L.sc,L.sc);
  X.fillStyle='rgba(70,40,15,.18)';rr(40,150,280,435,10);X.fill();
  // chest
  spr('chest',st.lv.chest,585-6,74,null,.5,1);
@@ -243,8 +250,9 @@ function draw(){cover('bg',1);X.save();X.translate(L.ox,L.oy);
  X.strokeStyle='rgba(255,240,200,.6)';X.lineWidth=3;frame();X.stroke();for(const s of all){wallPath(s);X.stroke()}
  // pins
  const np=st.state==='play'&&st.hint?nextPin():null;
- for(const p of st.pins){if(p.off>p.len+50)continue;const s=pinSeg(p),r=ringPos(p);
+ for(const p of st.pins){if(p.off>p.len+50)continue;let s=pinSeg(p);const r=ringPos(p);
   if(np===p){glow(r.x,r.y,40,'rgba(255,255,160,.9)',.6+.4*Math.sin(T*8))}
+  if(p.dir<0)s={...s,x1:r.x+6};
   X.strokeStyle='#5a3a00';X.lineWidth=11;wallPath(s);X.stroke();const g=X.createLinearGradient(0,s.y1-4,0,s.y1+4);g.addColorStop(0,'#fff3a8');g.addColorStop(.5,'#ffc42a');g.addColorStop(1,'#c07a00');X.strokeStyle=g;X.lineWidth=7;wallPath(s);X.stroke();
   X.lineWidth=5;X.strokeStyle='#5a3a00';X.beginPath();X.arc(r.x,r.y,11,0,TAU);X.stroke();X.lineWidth=5;X.strokeStyle='#ffc42a';X.beginPath();X.arc(r.x,r.y,9.5,0,TAU);X.stroke();X.lineWidth=1.5;X.strokeStyle='#fff3a8';X.beginPath();X.arc(r.x-1,r.y-1,9,Math.PI,1.5*Math.PI);X.stroke();}
  // hero
@@ -253,18 +261,21 @@ function draw(){cover('bg',1);X.save();X.translate(L.ox,L.oy);
  for(const f of st.fly){const e=E.inOut(f.t),tx=st.lv.chest,ty=585-50;spr('coin',lerp(f.x,tx,e),lerp(f.y,ty,e)-Math.sin(f.t*Math.PI)*40,12)}
  X.restore();
  if(st.fade>0){X.fillStyle=`rgba(10,40,45,${st.fade})`;X.fillRect(0,0,W,H)}}
-function ui(){X.setTransform(DPR*S,0,0,DPR*S,0,0);sceneLogo(W/2,L.logoY,L.logoW);
+function ui(){X.setTransform(DPR*S,0,0,DPR*S,0,0);
+ const hx=L.side?L.sx:W/2,hy=L.side?H*.36:L.logoY;sceneLogo(hx,hy,L.logoW);
  // level + coins
- const y=L.logoY+54;txt(st.lv.title,W/2,y,20,'#fff','center',CFG.titleFont,'#0b5a58',6);
- X.fillStyle='rgba(0,40,40,.55)';rr(W-104,Math.max(14,L.logoY-42),90,32,16);X.fill();spr('coin',W-88,Math.max(14,L.logoY-42)+16,24);txt(String(Math.round(st.shown)),W-60,Math.max(14,L.logoY-42)+17,17,'#ffe27a','center');
- if(st.t<2.2&&st.state==='play'){X.save();X.globalAlpha=clamp((2.2-st.t)*2,0,1);txt(st.lv.sub,W/2,L.oy+120,24,'#fff','center',CFG.titleFont,'#0b5a58',7);X.restore();}
+ const y=hy+54;txt(st.lv.title,hx,y,20,'#fff','center',CFG.titleFont,'#0b5a58',6);
+ const cx=L.side?hx:W-59,cy=L.side?hy+100:Math.max(14,L.logoY-42)+16;
+ X.fillStyle='rgba(0,40,40,.55)';rr(cx-45,cy-16,90,32,16);X.fill();spr('coin',cx-29,cy,24);txt(String(Math.round(st.shown)),cx-1,cy+1,17,'#ffe27a','center');
+ const top=PX(180,150).y;
+ if(st.t<2.2&&st.state==='play'&&!L.side){X.save();X.globalAlpha=clamp((2.2-st.t)*2,0,1);txt(st.lv.sub,PX(180,0).x,Math.max(top-30,y+34),24,'#fff','center',CFG.titleFont,'#0b5a58',7);X.restore();}
  const np=st.state==='play'&&st.hint?nextPin():null;
- if(np){const r=ringPos(np),x=r.x+L.ox,yy=r.y+L.oy;if(st.retry||st.li===0)dim([{x,y:yy,r:26}],.5);hand(x-np.dir*46,yy+4,T,{to:{x:x+np.dir*4,y:yy+4},rot:np.dir<0?.25:-.25});
-  if(st.retry&&st.li===1)bubble(W/2,L.oy+140,250,['Сначала вода на лаву!'],{size:17,tail:x});}
+ if(np){const r=ringPos(np),q=PX(r.x,r.y),x=q.x,yy=q.y;if(st.retry||st.li===0)dim([{x,y:yy,r:26*L.sc}],.5);hand(x-np.dir*46*L.sc,yy+4,T,{to:{x:x+np.dir*4*L.sc,y:yy+4},rot:np.dir<0?.25:-.25});
+  if(st.retry&&st.li===1&&!L.side)bubble(PX(180,0).x,top-10,250,['Сначала вода на лаву!'],{size:17,tail:x});}
  if(st.state==='win'){const k=clamp(st.doneT/.35,0,1);X.save();X.translate(W/2,H*.4);X.scale(E.back(k),E.back(k));txt(st.li===0?'ОТЛИЧНО!':'СОКРОВИЩЕ!',0,0,46,'#ffe27a','center',CFG.titleFont,'#0b5a58',10);X.restore();}}
 function resize(){layout()}
 window.__dbg=()=>{if(st.state!=='play')return{wait:1};let p;if(st.li===1&&!st.retry&&!window.__noFailTest){p=st.pins.find(q=>q.id==='B'&&!q.pulled)}if(!p)p=nextPin();if(!p)return{wait:1};
- if(st.pins.some(q=>q.pulled&&q.pullT<1.8))return{wait:1};const r=ringPos(p);return{x:(r.x+L.ox)*S,y:(r.y+L.oy)*S,dt:.6,coreAt:3}};
+ if(st.pins.some(q=>q.pulled&&q.pullT<1.8))return{wait:1};const r=ringPos(p);return{x:PX(r.x,r.y).x*S,y:PX(r.x,r.y).y*S,dt:.6,coreAt:3}};
 return{init,update,draw,ui,down,resize};})();
 
 boot();
