@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KODO_TEAM · Павел · Playable ads и игры</title>
+<meta name="description" content="Павел, KODO_TEAM. Playable-реклама на HTML5, браузерные и мобильные игры. Демо можно поиграть прямо на сайте.">
+<meta property="og:title" content="KODO_TEAM · Playable ads и игры"><meta property="og:description" content="Три играбельных демо прямо в браузере. Playable-реклама, HTML5 и мобильные игры."><meta property="og:image" content="assets/og.jpg"><meta property="og:type" content="website">
+<meta name="theme-color" content="#07060f"><link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+@font-face{font-family:Tektur;src:url(assets/tektur.woff2) format("woff2");font-display:swap}
+:root{--bg:#07060f;--bg2:#0d0b1c;--card:#120f26;--line:rgba(255,214,130,.16);--gold:#ffcf6a;--gold2:#d9a441;--blue:#6fa8ff;--violet:#a879ff;--txt:#e9ebff;--mut:#9aa0c8}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,100% - 40px);margin:0 auto}
+.h{font-family:Tektur,system-ui,sans-serif;letter-spacing:.02em;line-height:1.1}
+.gold{background:linear-gradient(180deg,#fff3cf,#ffcf6a 45%,#c8862a);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* bg fx */
+#sky{position:fixed;inset:0;z-index:-2;pointer-events:none}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 600px at 80% -10%,rgba(111,168,255,.16),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(168,121,255,.13),transparent 60%),radial-gradient(700px 500px at 50% 110%,rgba(255,190,90,.08),transparent 60%)}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s;padding:14px 0}
+nav.s{background:rgba(7,6,15,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 0}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav .lg{display:flex;align-items:center;gap:10px;font-weight:800}
+nav .lg img{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold2)}
+nav .lg span{font-family:Tektur;letter-spacing:.06em}
+nav ul{display:flex;gap:26px;list-style:none;font-size:14px;color:var(--mut)}
+nav ul a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:800;font-size:15px;transition:transform .2s,box-shadow .2s;cursor:pointer;border:0}
+.btn.p{color:#2a1300;background:linear-gradient(180deg,#ffe9a8,#ffbf3f 55%,#e08a14);box-shadow:0 4px 0 #8a4a07,0 10px 40px rgba(255,180,60,.25)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 6px 0 #8a4a07,0 14px 50px rgba(255,180,60,.4)}
+.btn.g{color:var(--txt);border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04)}
+.btn.g:hover{border-color:var(--gold);color:var(--gold)}
+.btn.sm{padding:9px 16px;font-size:14px;border-radius:12px}
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px 0 60px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.logo{width:min(440px,90%);display:block;margin:0 0 22px -8px;filter:drop-shadow(0 6px 30px rgba(255,190,80,.25))}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(255,214,130,.06);font-size:13px;color:var(--gold);margin-bottom:18px}
+.tag i{width:8px;height:8px;border-radius:50%;background:#5aff9a;box-shadow:0 0 10px #5aff9a;animation:bl 2s infinite}
+@keyframes bl{50%{opacity:.35}}
+.hero h1{font-size:clamp(34px,5.4vw,62px);font-weight:700;margin-bottom:18px}
+.hero p.lead{font-size:clamp(16px,1.6vw,19px);color:var(--mut);max-width:560px;margin-bottom:30px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap}
+.stat{padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--line);min-width:118px}
+.stat b{display:block;font-family:Tektur;font-size:26px;color:var(--gold)}
+.stat span{font-size:12px;color:var(--mut)}
+.stat small{display:block;font-size:11px;color:#6d7299;margin-top:2px}
+.ava{position:relative;justify-self:center;width:min(400px,80vw);aspect-ratio:3/4}
+.ava img{width:100%;height:100%;object-fit:cover;border-radius:28px;position:relative;z-index:2;-webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent)}
+.ava:before{content:"";position:absolute;inset:-18% -18% 0;z-index:1;background:radial-gradient(circle at 50% 42%,rgba(111,168,255,.45),rgba(168,121,255,.18) 40%,transparent 66%);filter:blur(10px);animation:pu 5s ease-in-out infinite}
+.ava .ring{position:absolute;inset:6% -4% 18%;z-index:1;border-radius:50%;border:1px solid rgba(255,214,130,.35);animation:rot 26s linear infinite}
+.ava .ring:after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold)}
+.ava .chip{position:absolute;z-index:3;padding:9px 13px;border-radius:12px;background:rgba(13,11,28,.85);border:1px solid var(--line);backdrop-filter:blur(8px);font-size:13px;font-weight:700;white-space:nowrap;animation:fl 4s ease-in-out infinite}
+.ava .c1{left:-8%;top:22%}.ava .c2{right:-6%;top:48%;animation-delay:-1.3s}.ava .c3{left:2%;bottom:16%;animation-delay:-2.6s}
+.chip em{font-style:normal;color:var(--gold)}
+@keyframes rot{to{transform:rotate(360deg)}}@keyframes pu{50%{opacity:.7;transform:scale(1.05)}}@keyframes fl{50%{transform:translateY(-10px)}}
+/* sections */
+section{padding:100px 0;position:relative}
+.sh{margin-bottom:46px;max-width:720px}
+.sh .k{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:12px;font-weight:700}
+.sh h2{font-size:clamp(30px,4vw,46px);font-weight:700;margin-bottom:14px}
+.sh p{color:var(--mut);font-size:17px}
+/* demos */
+.demos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.demo{display:flex;flex-direction:column;align-items:center;text-align:center}
+.phone{position:relative;width:min(300px,82vw);aspect-ratio:9/18.5;border-radius:44px;padding:11px;background:linear-gradient(145deg,#3a3550,#0f0d1c 40%,#2a2540);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.6),0 0 60px var(--glow,rgba(111,168,255,.2));margin-bottom:22px;transition:transform .4s}
+.phone:hover{transform:translateY(-6px)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#07060f}
+.phone iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.phone .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#000;z-index:3;pointer-events:none}
+.phone .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px}
+.demo h3{font-size:22px;margin-bottom:8px}
+.demo p{color:var(--mut);font-size:15px;max-width:330px;margin-bottom:14px}
+.meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.meta span{font-size:12px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:#c6cbee}
+.meta span b{color:var(--gold);font-weight:700}
+.dact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.spec{margin-top:54px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.spec div{padding:18px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid var(--line)}
+.spec b{display:block;color:var(--gold);margin-bottom:4px;font-size:15px}
+.spec span{font-size:14px;color:var(--mut)}
+/* games */
+.games{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.game{grid-column:span 2;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid rgba(255,255,255,.07);transition:transform .3s,border-color .3s;display:flex;flex-direction:column}
+.game.w{grid-column:span 3}
+.game:hover{transform:translateY(-5px);border-color:rgba(255,214,130,.35)}
+.gi{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0c0a1a}
+.game.w .gi{aspect-ratio:16/8.4}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.game:hover .gi img{transform:scale(1.05)}
+.gi.art{display:flex;align-items:center;justify-content:center}
+.gi.art svg{width:100%;height:100%}
+.gb{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
+.gb .pl{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.gb h3{font-size:21px;margin-bottom:8px}
+.gb p{color:var(--mut);font-size:15px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.more{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;color:var(--gold)}.more:after{content:" →"}
+.tags span{font-size:12px;padding:4px 9px;border-radius:8px;background:rgba(111,168,255,.08);color:#b9cdff}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sv{padding:26px;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.07);position:relative;overflow:hidden;transition:.3s}
+.sv:hover{border-color:rgba(255,214,130,.35);transform:translateY(-4px)}
+.sv:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,var(--c,rgba(111,168,255,.25)),transparent 70%)}
+.sv .ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(255,214,130,.08);border:1px solid var(--line);margin-bottom:16px}
+.sv .ic svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sv h3{font-size:19px;margin-bottom:8px}
+.sv p{color:var(--mut);font-size:15px}
+.sv.hl{border-color:rgba(255,214,130,.4);background:linear-gradient(180deg,rgba(255,207,106,.09),rgba(255,255,255,.01))}
+/* contact */
+.ct{border-radius:30px;padding:56px;text-align:center;background:radial-gradient(600px 300px at 50% 0,rgba(111,168,255,.18),transparent 70%),linear-gradient(180deg,#151231,#0b0918);border:1px solid var(--line);position:relative;overflow:hidden}
+.ct img.a{width:92px;height:92px;border-radius:50%;border:2px solid var(--gold2);margin-bottom:18px;box-shadow:0 0 40px rgba(255,190,80,.3)}
+.ct h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+.ct p{color:var(--mut);max-width:520px;margin:0 auto 28px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.links a{display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);font-weight:700;transition:.2s}
+.links a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.links a.tg{background:linear-gradient(180deg,#3aa3ff,#1f78d6);border-color:transparent;color:#fff}
+.links svg{width:20px;height:20px;fill:currentColor}
+.links small{display:block;font-weight:500;font-size:12px;opacity:.75}
+footer{padding:36px 0 50px;color:#62668a;font-size:13px;text-align:center}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (max-width:980px){.hero .wrap{grid-template-columns:1fr;text-align:left}.ava{order:-1;width:min(300px,70vw);margin-bottom:-10px}.demos{grid-template-columns:1fr;gap:64px}.games{grid-template-columns:1fr 1fr}.game,.game.w{grid-column:span 1}.svc{grid-template-columns:1fr 1fr}.spec{grid-template-columns:1fr 1fr}nav ul{display:none}}
+@media (max-width:620px){section{padding:72px 0}.games,.svc,.spec{grid-template-columns:1fr}.ct{padding:40px 20px}.hero{padding-top:90px}.stats{gap:8px}.stat{min-width:0;flex:1 1 30%;padding:12px}.stat b{font-size:22px}.ava .chip{font-size:11px}.ava .c1{left:-4%}.ava .c2{right:-4%}.logo{width:300px}}
+</style></head>
+<body>
+<canvas id="sky"></canvas>
+<nav id="nav"><div class="wrap"><a class="lg" href="#top"><img src="assets/avatar-sq.webp" alt=""><span>KODO_TEAM</span></a>
+<ul><li><a href="#demos">Демо</a></li><li><a href="#games">Игры</a></li><li><a href="#services">Услуги</a></li><li><a href="#contact">Контакты</a></li></ul>
+<a class="btn p sm" href="https://t.me/ttvwraithh" target="_blank" rel="noopener">Telegram</a></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div>
+<img class="logo rv" src="assets/logo.webp" alt="KODO TEAM">
+<div class="tag rv d1"><i></i>Открыт к проектам и работе в команде</div>
+<h1 class="h rv d1">Playable-реклама, <span class="gold">в которую хочется играть</span></h1>
+<p class="lead rv d2">Павел, разработчик игр. Делаю playable ads на HTML5, браузерные и мобильные игры. Сочный геймфил, лёгкий вес, стабильная работа на iPhone и Android. Ниже три демо, в них можно поиграть прямо здесь.</p>
+<div class="cta rv d3"><a class="btn p" href="#demos">Играть в демо</a><a class="btn g" href="https://t.me/ttvwraithh" target="_blank" rel="noopener">Написать в Telegram</a></div>
+<div class="stats rv d3">
+<div class="stat"><b>5.0</b><span>рейтинг на Kwork</span></div>
+<div class="stat"><b>35</b><span>выполненных заказов</span></div>
+<div class="stat"><b>16</b><span>отзывов клиентов</span></div>
+</div>
+</div>
+<div class="ava rv d2"><div class="ring"></div><img src="assets/avatar.webp" alt="Павел, KODO_TEAM" width="480" height="640"><div class="chip c1">HTML5 <em>Canvas</em></div><div class="chip c2">Unity · <em>Godot</em></div><div class="chip c3">Playable <em>Ads</em></div></div>
+</div></header>
+
+<section id="demos"><div class="wrap">
+<div class="sh rv"><div class="k">Playable demos</div><h2 class="h">Три демо в духе <span class="gold">тёмного фэнтези</span></h2><p>Каждое демо это один HTML файл без внешних зависимостей: графика, звук и эффекты собраны в коде. Туториал на первом экране, финальный экран с кнопкой призыва к действию. Тапайте прямо в телефоне.</p></div>
+<div class="demos">
+<div class="demo rv d0"><div class="phone" style="--glow:rgba(168,121,255,.28)"><div class="scr"><div class="ld">Загрузка...</div><iframe id="f-boss" data-src="play/boss.html" title="Рейд на босса" allow="autoplay" scrolling="no"></iframe></div></div>
+<h3 class="h">Рейд на босса</h3><p>Тапай по боссу, комбинируй молнию, метеор и ярость. Криты, вторая фаза, награда за победу.</p><div class="meta"><span>Вес <b>30 КБ</b></span><span>Сессия <b>от 15 до 45 с</b></span><span>1 HTML файл</span></div>
+<div class="dact"><a class="btn p sm" href="play/boss.html" target="_blank" rel="noopener">Открыть на весь экран</a><button class="btn g sm" data-restart="f-boss">Заново</button></div></div>
+<div class="demo rv d1"><div class="phone" style="--glow:rgba(111,168,255,.28)"><div class="scr"><div class="ld">Загрузка...</div><iframe id="f-classes" data-src="play/classes.html" title="Выбор класса" allow="autoplay" scrolling="no"></iframe></div></div>
+<h3 class="h">Выбор класса</h3><p>Воин, маг или лучница. У каждого своя атака и супер-удар. Короткий бой показывает выбранный стиль.</p><div class="meta"><span>Вес <b>29 КБ</b></span><span>Сессия <b>от 20 до 40 с</b></span><span>1 HTML файл</span></div>
+<div class="dact"><a class="btn p sm" href="play/classes.html" target="_blank" rel="noopener">Открыть на весь экран</a><button class="btn g sm" data-restart="f-classes">Заново</button></div></div>
+<div class="demo rv d2"><div class="phone" style="--glow:rgba(255,190,80,.28)"><div class="scr"><div class="ld">Загрузка...</div><iframe id="f-loot" data-src="play/loot.html" title="Сокровищница" allow="autoplay" scrolling="no"></iframe></div></div>
+<h3 class="h">Сокровищница</h3><p>Три сундука, свайп для сбора, редкость с подсветкой и легендарная награда в финале.</p><div class="meta"><span>Вес <b>28 КБ</b></span><span>Сессия <b>от 20 до 40 с</b></span><span>1 HTML файл</span></div>
+<div class="dact"><a class="btn p sm" href="play/loot.html" target="_blank" rel="noopener">Открыть на весь экран</a><button class="btn g sm" data-restart="f-loot">Заново</button></div></div>
+</div>
+<div class="spec rv">
+<div><b>Один файл</b><span>HTML, JS и графика внутри, без CDN и сетевых запросов</span></div>
+<div><b>Лёгкий вес</b><span>около 30 КБ на демо при типичном лимите сетей в 5 МБ</span></div>
+<div><b>Мобайл в приоритете</b><span>портрет, тач, Retina, безопасные зоны iPhone</span></div>
+<div><b>Готово к сетям</b><span>CTA через mraid.open, если среда его даёт</span></div>
+</div>
+</div></section>
+
+<section id="games"><div class="wrap">
+<div class="sh rv"><div class="k">Игры</div><h2 class="h">Собственные <span class="gold">проекты</span></h2><p>Браузерные, мобильные и многопользовательские игры, которые я сделал от идеи до релиза.</p></div>
+<div class="games">
+<article class="game w rv"><div class="gi"><img src="assets/pgworld.webp" alt="PG WORLD" loading="lazy"></div><div class="gb"><div class="pl">Браузер · HTML5</div><h3>PG WORLD</h3><p>Выживание в постапокалиптическом мире с видом сверху: задания, строительство, крафт, смена дня и ночи. Спрайты, тайлы и музыка генерируются кодом прямо при запуске.</p><div class="tags"><span>Canvas</span><span>Vanilla JS</span><span>Яндекс Игры SDK</span></div></div></article>
+<article class="game w rv d1"><div class="gi"><img src="assets/durak.webp" alt="Дурак Арена" loading="lazy" style="object-position:50% 30%"></div><div class="gb"><div class="pl">Telegram Mini App · онлайн</div><h3>Дурак Арена</h3><p>Подкидной дурак один на один в Telegram: поиск соперника, приватные столы, игра с ботом, ставки и админ панель с наблюдением за партиями.</p><div class="tags"><span>Node.js</span><span>WebSocket</span><span>PostgreSQL</span><span>Telegram</span></div></div></article>
+<article class="game rv"><div class="gi"><img src="assets/idledrill.webp" alt="Idle Drill: Buried Wonders" loading="lazy"></div><div class="gb"><div class="pl">Android · RuStore</div><h3>Idle Drill: Buried Wonders</h3><p>Улучшай бур, нанимай шахтёров и докопайся до подземного моря. Idle игра с прокачкой, талантами и наградами.</p><div class="tags"><span>Idle</span><span>Мобайл</span></div><a class="more" href="https://www.rustore.ru/catalog/app/studio.codelab.kernartel" target="_blank" rel="noopener">Открыть в RuStore</a></div></article>
+<article class="game rv d1"><div class="gi"><img src="assets/sirkeep.webp" alt="Сэр, они всё идут" loading="lazy"></div><div class="gb"><div class="pl">Android · RuStore</div><h3>Сэр, они всё идут</h3><p>Оборона заставы от орды зомби: прицел пальцем, перегрев ствола, турели, 8 видов оружия и боссы. Работает без интернета.</p><div class="tags"><span>Tower Defense</span><span>Офлайн</span></div><a class="more" href="https://www.rustore.ru/catalog/app/ru.codelab.sirkeepcoming" target="_blank" rel="noopener">Открыть в RuStore</a></div></article>
+<article class="game rv d2"><div class="gi art"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ds" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2b4a"/><stop offset=".6" stop-color="#7f9cc4"/><stop offset="1" stop-color="#dfe9f5"/></linearGradient></defs><rect width="320" height="180" fill="url(#ds)"/><circle cx="240" cy="52" r="16" fill="#f4f8ff" opacity=".9"/><path d="M0 120L50 80 90 105 140 62 190 100 230 74 280 104 320 86V180H0z" fill="#b8c9de"/><path d="M0 140L60 112 120 132 170 108 230 130 290 112 320 122V180H0z" fill="#eef4fb"/><g fill="#2a3a52"><path d="M40 150l8-26 8 26z"/><path d="M58 152l6-20 6 20z"/><path d="M262 148l9-30 9 30z"/><path d="M282 150l6-20 6 20z"/></g><text x="160" y="40" text-anchor="middle" font-family="Tektur,sans-serif" font-size="22" fill="#fff" opacity=".95" letter-spacing="3">БЕЛАЯ ДАЛЬ</text></svg></div><div class="gb"><div class="pl">Godot</div><h3>Белая Даль</h3><p>Проект на движке Godot.</p><div class="tags"><span>Godot</span><span>GDScript</span></div></div></article>
+</div>
+</div></section>
+
+<section id="services"><div class="wrap">
+<div class="sh rv"><div class="k">Услуги</div><h2 class="h">Чем могу <span class="gold">усилить команду</span></h2><p>Беру задачу целиком или встраиваюсь в ваш пайплайн. Перед стартом всегда делаю бесплатное демо.</p></div>
+<div class="svc">
+<div class="sv hl rv" style="--c:rgba(255,190,80,.3)"><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></div><h3>Playable ads</h3><p>HTML5 playable под требования рекламных сетей: один файл, лимит веса, туториал, end card, A/B варианты механик.</p></div>
+<div class="sv rv d1"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div><h3>HTML5 и браузерные игры</h3><p>Игры для Яндекс Игр и Telegram Mini Apps: SDK, реклама, сохранения, лидерборды, оптимизация под слабые телефоны.</p></div>
+<div class="sv rv d2" style="--c:rgba(168,121,255,.3)"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4M15 11h.01M18 13h.01"/></svg></div><h3>Мобильные игры</h3><p>Unity и Godot под Android: гиперказуал, idle, tower defense, публикация в сторах.</p></div>
+<div class="sv rv" style="--c:rgba(90,255,154,.2)"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4l16 4-4 16L0 20z" transform="translate(2 -1) scale(.9)"/><path d="M10 10h4v4h-4z"/></svg></div><h3>Roblox</h3><p>Режимы и системы на Luau: obby, tycoon, питомцы, магазины, интерфейсы.</p></div>
+<div class="sv rv d1" style="--c:rgba(255,106,61,.25)"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg></div><h3>VFX и геймфил</h3><p>Частицы, тряска, хитстоп, анимации интерфейса и звук, чтобы каждый тап ощущался.</p></div>
+<div class="sv rv d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>Доработка и оптимизация</h3><p>Исправлю баги, ускорю загрузку, уменьшу вес билда, перенесу игру на новую платформу.</p></div>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="ct rv">
+<img class="a" src="assets/avatar-sq.webp" alt="Павел">
+<h2 class="h">Давайте сделаем <span class="gold">ваш следующий playable</span></h2>
+<p>Отвечаю быстро. Пришлите референс или идею механики, и я соберу демо.</p>
+<div class="links">
+<a class="tg" href="https://t.me/ttvwraithh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.6l-3.3 15.5c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.7 1.1 12.2c-1.1-.3-1.1-1.1.2-1.6L20.5 3.2c.9-.3 1.7.2 1.4 1.4z"/></svg><span>Telegram<small>@ttvwraithh</small></span></a>
+<a href="https://github.com/ssssssssstorm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg><span>GitHub<small>ssssssssstorm</small></span></a>
+<a href="https://kwork.ru/user/kodo_team" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 7v10M9 12l5-5M10 11l5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Kwork<small>kodo_team · 5.0</small></span></a>
+</div></div></div></section>
+<footer>© 2026 KODO_TEAM · Павел. Все демо и графика сделаны вручную в коде.</footer>
+
+<script>
+// nav
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>20),{passive:true});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// lazy iframes
+const fo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=e.target;if(!f.src)f.src=f.dataset.src;fo.unobserve(f)}}),{rootMargin:'300px'});document.querySelectorAll('iframe[data-src]').forEach(f=>fo.observe(f));
+document.querySelectorAll('[data-restart]').forEach(b=>b.addEventListener('click',()=>{const f=document.getElementById(b.dataset.restart);f.src=f.dataset.src+'?r='+Date.now()}));
+// sky particles
+(()=>{const c=document.getElementById('sky'),x=c.getContext('2d');let w,h,d=Math.min(devicePixelRatio||1,2),ps=[];
+function rs(){w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(d,0,0,d,0,0);ps=Array.from({length:Math.round(w*h/14000)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.6+.3,s:Math.random()*.25+.05,p:Math.random()*6.3,g:Math.random()<.3}))}
+rs();addEventListener('resize',rs);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+(function f(t){x.clearRect(0,0,w,h);for(const p of ps){p.y-=p.s;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}x.globalAlpha=.25+.45*Math.abs(Math.sin(t/1400+p.p));x.fillStyle=p.g?'#ffcf6a':'#9fc0ff';x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}requestAnimationFrame(f)})(0)})();
+</script>
+</body></html>
