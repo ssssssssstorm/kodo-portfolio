@@ -42,7 +42,7 @@ function resize(){DPR=Math.min(window.devicePixelRatio||1,2);const w=innerWidth,
 addEventListener('resize',resize);resize();
 /* audio */
 let AC=null,master=null,muted=false;
-function initAudio(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);}if(AC.state==='suspended')AC.resume();
+function initAudio(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);}if(AC.state==='suspended'){const pr=AC.resume();if(pr&&pr.catch)pr.catch(()=>{})}
 // iOS unlock
 const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(master);s.start(0);}catch(e){}}
 function tone(f,d=.12,type='square',v=.15,f2=null,delay=0){if(!AC||muted)return;const t=AC.currentTime+delay,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02);}
