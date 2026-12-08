@@ -95,7 +95,8 @@ function hand(x,y,t,label){const p=(Math.sin(t*6)+1)/2,yy=y+p*10;X.save();
  X.translate(x+6,yy+8);X.rotate(-.35);X.fillStyle='#fff';X.strokeStyle='#2b1a0a';X.lineWidth=3;
  rr(-7,-2,14,30,7);X.fill();X.stroke();rr(-16,18,34,30,10);X.fill();X.stroke();
  X.beginPath();X.moveTo(-6,26);X.lineTo(-6,34);X.moveTo(2,26);X.lineTo(2,34);X.moveTo(10,26);X.lineTo(10,34);X.stroke();X.restore();
- if(label){const w=Math.min(W-30,X.measureText?280:280);X.save();X.globalAlpha=.92;X.fillStyle='rgba(8,6,20,.8)';rr(W/2-w/2,y+62,w,40,20);X.fill();X.strokeStyle='rgba(255,207,110,.6)';X.lineWidth=1.5;X.stroke();X.restore();txt(label,W/2,y+82,17,'#ffe3a3','center',800);}}
+ if(label)hintPill(label,y+82);}
+function hintPill(label,cy){X.font='800 17px system-ui,-apple-system,Segoe UI,Arial';const w=Math.min(W-30,X.measureText(label).width+48);X.save();X.globalAlpha=.92;X.fillStyle='rgba(8,6,20,.8)';rr(W/2-w/2,cy-20,w,40,20);X.fill();X.strokeStyle='rgba(255,207,110,.6)';X.lineWidth=1.5;X.stroke();X.restore();txt(label,W/2,cy,17,'#ffe3a3','center',800)}
 /* input */
 const ptr={x:0,y:0,down:false,id:null};
 function toL(e){const r=C.getBoundingClientRect();return{x:(e.clientX-r.left)/S,y:(e.clientY-r.top)/S}}
@@ -119,6 +120,8 @@ function frame(ms){const now=ms/1000;DT=Math.min(.05,last?now-last:0);last=now;i
  update(dt);updFX(dt);draw();drawFX();X.restore();if(window.drawUI)drawUI();
  if(flash>0){X.globalAlpha=Math.min(1,flash);X.fillStyle=flashCol;X.fillRect(0,0,W,H);X.globalAlpha=1;flash-=DT*4;}
  requestAnimationFrame(frame);}
+let IFRAME=false;try{IFRAME=window.self!==window.top}catch(e){IFRAME=true}
+const TOP=IFRAME?44:0;
 function boot(){window.__ready=1;resize();requestAnimationFrame(frame)}
 
 /* Playable C: Loot chests */
@@ -126,7 +129,7 @@ const RAR=[{n:'Обычный',c:'#cfd6e6'},{n:'Редкий',c:'#4aa8ff'},{n:'�
 const CH=[{n:'Деревянный сундук',body:'#6a3f1e',trim:'#b8864a',taps:3,pool:[0,0,1,1,1,2]},{n:'Серебряный сундук',body:'#3a4a6a',trim:'#cfe0ff',taps:3,pool:[1,1,2,2,2,1]},{n:'Сундук Зари',body:'#5a1f7a',trim:'#ffd35a',taps:4,pool:[2,2,2,3]}];
 const KINDS=['sword','gem','potion','ring','scroll','axe'];
 let ci=0,ch=null,items=[],flying=[],bag=[],gold=0,goldShow=0,power=0,powerShow=0,state='idle',autoT=0,legend=null,tutDone=false,swipeTut=false,trailPts=[],firstOpen=true;
-function newChest(){ch={...CH[ci],hits:0,y:-140,ty:H*.6,vy:0,sh:0,open:0,landed:false,crack:0}}
+function newChest(){ch={...CH[ci],hits:0,y:-90,ty:H*.6,vy:700,sh:0,open:0,landed:false,crack:0}}
 newChest();
 function onResize(){if(ch)ch.ty=H*.6}
 function onDown(x,y){trailPts=[{x,y,t:T}];tapChest(x,y);collectAt(x,y)}
@@ -146,14 +149,14 @@ function collectAt(x,y){for(const it of items){if(it.t<.35||it.got)continue;if(M
 function grab(it){it.got=true;swipeTut=false;const tx=it.kind==='coin'?40:W/2+(bag.length-3.5)*38,ty=it.kind==='coin'?36:92;flying.push({it,sx:it.x,sy:it.y,tx,ty,t:0});
  if(it.kind==='coin'){SFX.coin(ri(0,4))}else{SFX.pick(it.rar);burst(it.x,it.y,14+it.rar*10,{cols:['#fff',RAR[it.rar].c],max:200+it.rar*80,g:0,type:'star',smax:5});ftext(it.x,it.y-30,RAR[it.rar].n,RAR[it.rar].c,14+it.rar*3,{vy:-60});if(it.rar>=2){shake=6+it.rar*3}}}
 function update(dt){if(!ch)return;
- if(!ch.landed){ch.vy+=2600*dt;ch.y+=ch.vy*dt;if(ch.y>=ch.ty){ch.y=ch.ty;if(ch.vy>320){ch.vy=-ch.vy*.3;shake=6;burst(W/2,ch.ty+40,16,{cols:['#8a7a9a','#5a4a6a'],g:400,max:200,type:'circle'});SFX.hit()}else{ch.vy=0;ch.landed=true}}}
+ if(!ch.landed){ch.vy+=4200*dt;ch.y+=ch.vy*dt;if(ch.y>=ch.ty){ch.y=ch.ty;if(ch.vy>320){ch.vy=-ch.vy*.3;shake=6;burst(W/2,ch.ty+40,16,{cols:['#8a7a9a','#5a4a6a'],g:400,max:200,type:'circle'});SFX.hit()}else{ch.vy=0;ch.landed=true}}}
  ch.sh=Math.max(0,ch.sh-dt*5);if(ch.open>0)ch.open=Math.min(1,ch.open+dt*3);
  for(const it of items){it.t+=dt;it.sc=Math.min(1,it.sc+dt*4);if(it.got)continue;if(!it.landed){it.vy+=1100*dt;it.x+=it.vx*dt;it.y+=it.vy*dt;it.x=clamp(it.x,24,W-24);if(it.y>it.floor&&it.vy>0){if(Math.abs(it.vy)>180){it.vy*=-.4;it.vx*=.6;it.y=it.floor}else{it.y=it.floor;it.landed=true}}}}
  for(let i=flying.length-1;i>=0;i--){const f=flying[i];f.t+=dt*2.2;const t=E.inOut(Math.min(1,f.t));f.it.x=lerp(f.sx,f.tx,t);f.it.y=lerp(f.sy,f.ty,t)-Math.sin(t*Math.PI)*80;if(Math.random()<.5)burst(f.it.x,f.it.y,1,{col:RAR[f.it.rar].c,g:0,max:20,type:'circle',lmax:.3});
   if(f.t>=1){flying.splice(i,1);f.it.done=true;if(f.it.kind==='coin')gold+=ri(8,16);else{bag.push(f.it);power+=[40,120,320,1200][f.it.rar];tone(880,.05,'square',.05)}}}
  items=items.filter(i=>!i.done);goldShow=lerp(goldShow,gold,.15);powerShow=lerp(powerShow,power,.12);
  if(state==='collect'){autoT+=dt;if(autoT>3.5){for(const it of items)if(!it.got&&it.t>.35)grab(it)}
-  if(items.length===0&&flying.length===0){if(ci<2){ci++;state='idle';setTimeout(()=>{newChest();ftext(W/2,H*.35,CH[ci].n,ci===2?'#ffd35a':'#cfe0ff',24,{vy:-20,max:1.6})},350);ch=null}else{state='done';SFX.win();setTimeout(()=>endCard({title:'Легенда!',sub:'Клинок Зари в твоём инвентаре. Забери награду в игре!',stats:[[bag.length,'предметов'],[Math.round(gold),'золото'],[power.toLocaleString('ru-RU'),'сила']]}),900)}}}
+  if(items.length===0&&flying.length===0){if(ci<2){ci++;state='idle';setTimeout(()=>{newChest();ftext(W/2,H*.2,CH[ci].n,ci===2?'#ffd35a':'#cfe0ff',24,{vy:-20,max:1.6})},350);ch=null}else{state='done';SFX.win();setTimeout(()=>endCard({title:'Легенда!',sub:'Клинок Зари в твоём инвентаре. Забери награду в игре!',stats:[[bag.length,'предметов'],[Math.round(gold),'золото'],[power.toLocaleString('ru-RU'),'сила']]}),900)}}}
  if(legend)legend.t+=dt;
  trailPts=trailPts.filter(p=>T-p.t<.18);
  // safety: total time
@@ -199,6 +202,7 @@ function draw(){drawBG(ci===2?'#3a2050':'#1e1a4f',true);
   const s=E.back(Math.min(1,t/.35))*2.6;X.save();X.scale(s,s);glow(0,0,40,'#ffb83a');X.fillStyle='rgba(10,8,24,.8)';X.beginPath();X.arc(0,0,20,0,TAU);X.fill();X.strokeStyle='#ffb83a';X.lineWidth=2;X.stroke();icon('sword','#ffb83a');X.restore();
   txt('ЛЕГЕНДАРНЫЙ!',0,90,30,'#ffd35a','center',900,'#2a1300');txt('Клинок Зари',0,122,17,'#fff3d0','center',800,'#2a1300');X.restore()}}
 function drawUI(){X.setTransform(DPR*S,0,0,DPR*S,0,0);
+ X.translate(0,TOP*DPR*S);
  X.fillStyle='#ffcf4a';X.beginPath();X.arc(40,36,10,0,TAU);X.fill();X.strokeStyle='#a86a0a';X.lineWidth=2;X.stroke();txt(Math.round(goldShow).toLocaleString('ru-RU'),58,36,18,'#ffe3a3','left',900,'#1a0b05');
  txt('СИЛА '+Math.round(powerShow).toLocaleString('ru-RU'),W-58,36,15,'#cfe0ff','right',900,'#0a0820');
  // bag slots

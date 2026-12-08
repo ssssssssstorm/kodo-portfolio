@@ -70,7 +70,13 @@ section{padding:100px 0;position:relative}
 .phone:hover{transform:translateY(-6px)}
 .phone .scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#07060f}
 .phone iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.phone .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#000;z-index:3;pointer-events:none}
+.phone{box-shadow:0 0 0 1px rgba(255,255,255,.1),inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 0 0 3px rgba(0,0,0,.6),0 30px 80px rgba(0,0,0,.6),0 0 60px var(--glow,rgba(111,168,255,.2))}
+.phone .scr{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.phone .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:78px;height:21px;border-radius:14px;background:#05040a;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.phone .notch:before{content:"";position:absolute;right:9px;top:50%;transform:translateY(-50%);width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3b4a8a,#0b0e24 60%)}
+.phone .notch:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26px;height:5px;border-radius:3px;background:#15131f}
+.phone .side{position:absolute;width:3px;border-radius:2px;background:linear-gradient(180deg,#5a5478,#1a1730);pointer-events:none}
+.phone .s1{left:-3px;top:120px;height:34px}.phone .s2{left:-3px;top:168px;height:60px}.phone .s3{right:-3px;top:150px;height:80px}
 .phone .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px}
 .demo h3{font-size:22px;margin-bottom:8px}
 .demo p{color:var(--mut);font-size:15px;max-width:330px;margin-bottom:14px}
@@ -155,13 +161,13 @@ footer{padding:36px 0 50px;color:#62668a;font-size:13px;text-align:center}
 <section id="demos"><div class="wrap">
 <div class="sh rv"><div class="k">Playable demos</div><h2 class="h">Три демо в духе <span class="gold">тёмного фэнтези</span></h2><p>Каждое демо это один HTML файл без внешних зависимостей: графика, звук и эффекты собраны в коде. Туториал на первом экране, финальный экран с кнопкой призыва к действию. Тапайте прямо в телефоне.</p></div>
 <div class="demos">
-<div class="demo rv d0"><div class="phone" style="--glow:rgba(168,121,255,.28)"><div class="scr"><div class="ld">Загрузка...</div><iframe id="f-boss" data-src="play/boss.html" title="Рейд на босса" allow="autoplay" scrolling="no"></iframe></div></div>
+<div class="demo rv d0"><div class="phone" style="--glow:rgba(168,121,255,.28)"><div class="scr"><div class="ld">Загрузка...</div><iframe id="f-boss" data-src="play/boss.html" title="Рейд на босса" allow="autoplay" scrolling="no"></iframe><div class="notch"></div></div><i class="side s1"></i><i class="side s2"></i><i class="side s3"></i></div>
 <h3 class="h">Рейд на босса</h3><p>Тапай по боссу, комбинируй молнию, метеор и ярость. Криты, вторая фаза, награда за победу.</p><div class="meta"><span>Вес <b>30 КБ</b></span><span>Сессия <b>от 15 до 45 с</b></span><span>1 HTML файл</span></div>
 <div class="dact"><a class="btn p sm" href="play/boss.html" target="_blank" rel="noopener">Открыть на весь экран</a><button class="btn g sm" data-restart="f-boss">Заново</button></div></div>
-<div class="demo rv d1"><div class="phone" style="--glow:rgba(111,168,255,.28)"><div class="scr"><div class="ld">Загрузка...</div><iframe id="f-classes" data-src="play/classes.html" title="Выбор класса" allow="autoplay" scrolling="no"></iframe></div></div>
-<h3 class="h">Выбор класса</h3><p>Воин, маг или лучница. У каждого своя атака и супер-удар. Короткий бой показывает выбранный стиль.</p><div class="meta"><span>Вес <b>29 КБ</b></span><span>Сессия <b>от 20 до 40 с</b></span><span>1 HTML файл</span></div>
+<div class="demo rv d1"><div class="phone" style="--glow:rgba(111,168,255,.28)"><div class="scr"><div class="ld">Загрузка...</div><iframe id="f-classes" data-src="play/classes.html" title="Выбор класса" allow="autoplay" scrolling="no"></iframe><div class="notch"></div></div><i class="side s1"></i><i class="side s2"></i><i class="side s3"></i></div>
+<h3 class="h">Выбор класса</h3><p>Воин, маг или лучница. У каждого своя атака и супер-удар. Короткий бой показывает выбранный стиль.</p><div class="meta"><span>Вес <b>30 КБ</b></span><span>Сессия <b>от 20 до 40 с</b></span><span>1 HTML файл</span></div>
 <div class="dact"><a class="btn p sm" href="play/classes.html" target="_blank" rel="noopener">Открыть на весь экран</a><button class="btn g sm" data-restart="f-classes">Заново</button></div></div>
-<div class="demo rv d2"><div class="phone" style="--glow:rgba(255,190,80,.28)"><div class="scr"><div class="ld">Загрузка...</div><iframe id="f-loot" data-src="play/loot.html" title="Сокровищница" allow="autoplay" scrolling="no"></iframe></div></div>
+<div class="demo rv d2"><div class="phone" style="--glow:rgba(255,190,80,.28)"><div class="scr"><div class="ld">Загрузка...</div><iframe id="f-loot" data-src="play/loot.html" title="Сокровищница" allow="autoplay" scrolling="no"></iframe><div class="notch"></div></div><i class="side s1"></i><i class="side s2"></i><i class="side s3"></i></div>
 <h3 class="h">Сокровищница</h3><p>Три сундука, свайп для сбора, редкость с подсветкой и легендарная награда в финале.</p><div class="meta"><span>Вес <b>28 КБ</b></span><span>Сессия <b>от 20 до 40 с</b></span><span>1 HTML файл</span></div>
 <div class="dact"><a class="btn p sm" href="play/loot.html" target="_blank" rel="noopener">Открыть на весь экран</a><button class="btn g sm" data-restart="f-loot">Заново</button></div></div>
 </div>

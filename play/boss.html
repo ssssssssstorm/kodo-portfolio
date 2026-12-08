@@ -95,7 +95,8 @@ function hand(x,y,t,label){const p=(Math.sin(t*6)+1)/2,yy=y+p*10;X.save();
  X.translate(x+6,yy+8);X.rotate(-.35);X.fillStyle='#fff';X.strokeStyle='#2b1a0a';X.lineWidth=3;
  rr(-7,-2,14,30,7);X.fill();X.stroke();rr(-16,18,34,30,10);X.fill();X.stroke();
  X.beginPath();X.moveTo(-6,26);X.lineTo(-6,34);X.moveTo(2,26);X.lineTo(2,34);X.moveTo(10,26);X.lineTo(10,34);X.stroke();X.restore();
- if(label){const w=Math.min(W-30,X.measureText?280:280);X.save();X.globalAlpha=.92;X.fillStyle='rgba(8,6,20,.8)';rr(W/2-w/2,y+62,w,40,20);X.fill();X.strokeStyle='rgba(255,207,110,.6)';X.lineWidth=1.5;X.stroke();X.restore();txt(label,W/2,y+82,17,'#ffe3a3','center',800);}}
+ if(label)hintPill(label,y+82);}
+function hintPill(label,cy){X.font='800 17px system-ui,-apple-system,Segoe UI,Arial';const w=Math.min(W-30,X.measureText(label).width+48);X.save();X.globalAlpha=.92;X.fillStyle='rgba(8,6,20,.8)';rr(W/2-w/2,cy-20,w,40,20);X.fill();X.strokeStyle='rgba(255,207,110,.6)';X.lineWidth=1.5;X.stroke();X.restore();txt(label,W/2,cy,17,'#ffe3a3','center',800)}
 /* input */
 const ptr={x:0,y:0,down:false,id:null};
 function toL(e){const r=C.getBoundingClientRect();return{x:(e.clientX-r.left)/S,y:(e.clientY-r.top)/S}}
@@ -119,6 +120,8 @@ function frame(ms){const now=ms/1000;DT=Math.min(.05,last?now-last:0);last=now;i
  update(dt);updFX(dt);draw();drawFX();X.restore();if(window.drawUI)drawUI();
  if(flash>0){X.globalAlpha=Math.min(1,flash);X.fillStyle=flashCol;X.fillRect(0,0,W,H);X.globalAlpha=1;flash-=DT*4;}
  requestAnimationFrame(frame);}
+let IFRAME=false;try{IFRAME=window.self!==window.top}catch(e){IFRAME=true}
+const TOP=IFRAME?44:0;
 function boot(){window.__ready=1;resize();requestAnimationFrame(frame)}
 
 /* Playable A: Boss Fight */
@@ -208,8 +211,8 @@ function draw(){drawBG(B.rage?'#3a1230':'#22164f');
 }
 function bar(x,y,w,h,v,tr,c1,c2){X.fillStyle='rgba(0,0,0,.6)';rr(x-2,y-2,w+4,h+4,(h+4)/2);X.fill();X.strokeStyle='rgba(255,214,130,.55)';X.lineWidth=1.5;X.stroke();X.fillStyle='#fff';rr(x,y,Math.max(h,w*tr),h,h/2);X.fill();const g=X.createLinearGradient(0,y,0,y+h);g.addColorStop(0,c1);g.addColorStop(1,c2);X.fillStyle=g;rr(x,y,Math.max(h,w*v),h,h/2);X.fill();X.fillStyle='rgba(255,255,255,.25)';rr(x+3,y+2,Math.max(0,w*v-6),h*.3,h*.15);X.fill()}
 function drawUI(){X.setTransform(DPR*S,0,0,DPR*S,0,0);
- const top=Math.max(16,20);txt('ВЛАДЫКА ПЕПЛА',W/2,top+12,17,'#ffe3a3','center',900,'#1a0b05');txt('Ур. 60 · Рейдовый босс',W/2,top+31,11,'#b9c2ff','center',700);
- bar(24,top+44,W-48,16,B.hp/B.max,B.trail/B.max,B.rage?'#ff6a4a':'#c25bff',B.rage?'#a01818':'#5a1a9e');txt(Math.ceil(B.hp).toLocaleString('ru-RU')+' / '+B.max.toLocaleString('ru-RU'),W/2,top+52,11,'#fff','center',800,'rgba(0,0,0,.7)');
+ const top=Math.max(16,20)+TOP;txt('ВЛАДЫКА ПЕПЛА',W/2,top+12,17,'#ffe3a3','center',900,'#1a0b05');txt('Ур. 60 · Рейдовый босс',W/2,top+31,11,'#b9c2ff','center',700);
+ bar(24,top+44,W-48,22,B.hp/B.max,B.trail/B.max,B.rage?'#ff6a4a':'#c25bff',B.rage?'#a01818':'#5a1a9e');txt(Math.ceil(B.hp).toLocaleString('ru-RU')+' / '+B.max.toLocaleString('ru-RU'),W/2,top+55,13,'#fff','center',800,'rgba(0,0,0,.7)');
  // gold
  X.fillStyle='#ffcf4a';X.beginPath();X.arc(36,top+86,9,0,TAU);X.fill();txt(Math.round(goldShow),52,top+86,16,'#ffe3a3','left',900,'#1a0b05');
  // player hp
